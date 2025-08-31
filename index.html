@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aloha! Welcome to 'The Electric Hula,' your go-to spot for authentic Hawaiian cuisine with a vibrant neon twist. Order online and experience the taste of paradise!">
+    <meta name="keywords" content="Hawaiian restaurant, online ordering, neon theme, tropical food, Honolulu, Waikiki, seafood, poke, luau, island cuisine, Electric Hula">
+    <title>The Electric Hula - Aloha & Electric Eats!</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>🌺</text></svg>" type="image/svg+xml">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Pacifico&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-neon: #00fff0; /* Cyan */
+            --secondary-neon: #ff00ff; /* Magenta */
+            --accent-neon: #ffff00; /* Yellow */
+            --text-dark: #2c3e50;
+            --text-light: #ffffff;
+            --background-dark: #1a1a2e;
+            --background-gradient-start: #2c003e;
+            --background-gradient-end: #1a1a2e;
+            --card-background: rgba(26, 26, 46, 0.8);
+            --button-hover-glow: 0 0 15px #00fff0, 0 0 25px #00fff0, 0 0 40px #00fff0;
+            --button-secondary-hover-glow: 0 0 15px #ff00ff, 0 0 25px #ff00ff, 0 0 40px #ff00ff;
+            --font-primary: 'Bebas Neue', cursive;
+            --font-secondary: 'Pacifico', cursive;
+            --font-body: 'Roboto Slab', serif;
+            --transition-smooth: all 0.3s ease-in-out;
+            --box-shadow-card: 0 8px 16px rgba(0, 0, 0, 0.2);
+            --box-shadow-neon-button: 0 0 5px var(--primary-neon), 0 0 10px var(--primary-neon);
+        }
+
+        /* Basic Reset & Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: linear-gradient(135deg, var(--background-gradient-start) 0%, var(--background-gradient-end) 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            scroll-behavior: smooth;
+            position: relative; /* For background element positioning */
+        }
+
+        /* Background Elements */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'); /* Tropical beach */
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            z-index: -1;
+            filter: blur(4px);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 5px rgba(0, 255, 240, 0.7); /* Neon text shadow */
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5em;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1em;
+            text-align: center;
+            color: var(--primary-neon);
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.8em;
+            color: var(--accent-neon);
+        }
+
+        a {
+            color: var(--primary-neon);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        a:hover {
+            color: var(--accent-neon);
+            text-shadow: var(--button-hover-glow);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: var(--background-dark);
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--primary-neon);
+            box-shadow: 0 2px 10px rgba(0, 255, 240, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-secondary);
+            font-size: 2.8rem;
+            color: var(--primary-neon);
+            text-shadow: 0 0 10px var(--primary-neon), 0 0 20px var(--primary-neon);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 15px var(--accent-neon), 0 0 25px var(--accent-neon);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            font-family: var(--font-primary);
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            color: var(--text-light);
+            position: relative;
+            padding-bottom: 5px;
+            transition: var(--transition-smooth);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-neon);
+            transition: var(--transition-smooth);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+            box-shadow: var(--button-hover-glow);
+        }
+
+        /* Hamburger Menu for Mobile */
+        .menu-toggle {
+            display: none;
+            font-size: 2rem;
+            background: none;
+            border: none;
+            color: var(--primary-neon);
+            cursor: pointer;
+            z-index: 110; /* Above header background */
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1517239182461-01975c80571f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'); /* Neon tropical vibes */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            margin-bottom: 0.3em;
+            color: var(--text-light);
+            animation: flicker 2s infinite alternate;
+        }
+
+        .hero-content h2 {
+            font-size: 2.2rem;
+            color: var(--accent-neon);
+            margin-bottom: 1.5em;
+            text-shadow: 0 0 8px var(--accent-neon);
+        }
+
+        .hero-content .cta-button {
+            font-family: var(--font-primary);
+            font-size: 1.5rem;
+            background: var(--primary-neon);
+            color: var(--background-dark);
+            padding: 15px 30px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: var(--box-shadow-neon-button);
+            transition: var(--transition-smooth), box-shadow 0.3s ease-in-out;
+            animation: pulse 2s infinite;
+        }
+
+        .hero-content .cta-button:hover {
+            background: var(--accent-neon);
+            color: var(--background-dark);
+            box-shadow: 0 0 10px var(--accent-neon), 0 0 20px var(--accent-neon), 0 0 30px var(--accent-neon);
+            transform: translateY(-2px);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden; /* To contain neon effects */
+        }
+
+        section:nth-of-type(odd) {
+            background-color: var(--background-dark);
+        }
+
+        section:nth-of-type(even) {
+            background-color: transparent; /* For the gradient to show through */
+        }
+
+        section h2 {
+            margin-bottom: 60px;
+        }
+
+        /* About Us */
+        #about .container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+
+        #about .content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        #about .content h2 {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        #about .content p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        #about .image-container {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--box-shadow-card);
+            animation: rotateNeon 5s infinite linear;
+        }
+
+        #about .image-container img {
+            width: 100%;
+            display: block;
+            transition: var(--transition-smooth);
+        }
+
+        #about .image-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(0deg, transparent, rgba(var(--primary-neon), 0.2), transparent, rgba(var(--secondary-neon), 0.2), transparent);
+            z-index: 2;
+            animation: rotateNeon 5s infinite linear;
+        }
+
+        #about .image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Menu Section */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background: var(--card-background);
+            border-radius: 10px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition-smooth), transform 0.3s ease-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden; /* For neon glow effect */
+            position: relative;
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 300%;
+            height: 300%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            transition: var(--transition-smooth);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--box-shadow-card), 0 0 20px rgba(0, 255, 240, 0.5);
+        }
+
+        .menu-item:hover::before {
+            top: -50%;
+            left: -50%;
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .menu-item:hover img {
+            transform: scale(1.03);
+        }
+
+        .menu-item h3 {
+            color: var(--accent-neon);
+            margin-bottom: 10px;
+            font-size: 1.6rem;
+        }
+
+        .menu-item .price {
+            font-family: var(--font-primary);
+            font-size: 1.3rem;
+            color: var(--primary-neon);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .menu-item p {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 20px;
+            flex-grow: 1; /* Allows description to take available space */
+        }
+
+        .menu-item .add-to-cart {
+            font-family: var(--font-primary);
+            font-size: 1.1rem;
+            background: var(--secondary-neon);
+            color: var(--text-light);
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition-smooth), box-shadow 0.3s ease-in-out;
+            align-self: flex-start; /* Align button to the left */
+        }
+
+        .menu-item .add-to-cart:hover {
+            background: var(--primary-neon);
+            box-shadow: 0 0 10px var(--secondary-neon), 0 0 20px var(--secondary-neon);
+            transform: translateY(-2px);
+        }
+
+        /* Order Online Section */
+        #order .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .order-cta {
+            background: var(--card-background);
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--secondary-neon);
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.4);
+            margin-bottom: 40px;
+            animation: neonGlow 3s infinite alternate;
+        }
+
+        .order-cta h3 {
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .order-cta p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .order-cta .order-button {
+            font-family: var(--font-primary);
+            font-size: 1.4rem;
+            background: var(--accent-neon);
+            color: var(--background-dark);
+            padding: 18px 35px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 0 10px var(--accent-neon), 0 0 20px var(--accent-neon);
+            transition: var(--transition-smooth), box-shadow 0.3s ease-in-out;
+        }
+
+        .order-cta .order-button:hover {
+            background: var(--primary-neon);
+            box-shadow: 0 0 15px var(--accent-neon), 0 0 25px var(--accent-neon), 0 0 35px var(--accent-neon);
+            transform: translateY(-3px);
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: var(--box-shadow-card);
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            display: block;
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            transition: var(--transition-smooth);
+            z-index: 1;
+        }
+
+        .gallery-item .caption {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--text-light);
+            font-family: var(--font-primary);
+            font-size: 1.2rem;
+            opacity: 0;
+            transition: var(--transition-smooth);
+            z-index: 2;
+            text-shadow: 0 0 5px rgba(0, 255, 240, 0.7);
+        }
+
+        .gallery-item:hover {
+            box-shadow: var(--box-shadow-card), 0 0 20px rgba(255, 0, 255, 0.5);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item:hover::before,
+        .gallery-item:hover .caption {
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--background-dark);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 50px 0 30px;
+            text-align: center;
+            border-top: 2px solid var(--secondary-neon);
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: 'Mahalo!';
+            font-family: var(--font-secondary);
+            font-size: 8rem;
+            color: rgba(255, 0, 255, 0.1);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-20deg);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .footer-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-nav {
+            margin-bottom: 30px;
+        }
+
+        .footer-nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-nav ul li a {
+            font-family: var(--font-primary);
+            font-size: 1.1rem;
+            color: var(--text-light);
+            transition: var(--transition-smooth);
+        }
+
+        .footer-nav ul li a:hover {
+            color: var(--accent-neon);
+            text-shadow: var(--button-hover-glow);
+        }
+
+        .social-links a {
+            font-size: 1.8rem;
+            margin: 0 15px;
+            display: inline-block;
+            transition: var(--transition-smooth);
+        }
+
+        .social-links a:hover {
+            color: var(--accent-neon);
+            transform: scale(1.1);
+        }
+
+        .copyright {
+            margin-top: 30px;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes flicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% {
+                text-shadow: 0 0 5px rgba(0,255,240,0.7), 0 0 10px rgba(0,255,240,0.7), 0 0 20px rgba(0,255,240,0.7);
+            }
+            20%, 24%, 55% {
+                text-shadow: none;
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: translateY(0);
+                box-shadow: var(--box-shadow-neon-button);
+            }
+            50% {
+                transform: translateY(-3px);
+                box-shadow: 0 0 10px var(--primary-neon), 0 0 20px var(--primary-neon), 0 0 30px var(--primary-neon);
+            }
+            100% {
+                transform: translateY(0);
+                box-shadow: var(--box-shadow-neon-button);
+            }
+        }
+
+        @keyframes neonGlow {
+            from {
+                box-shadow: 0 0 5px rgba(255, 0, 255, 0.4), 0 0 10px rgba(255, 0, 255, 0.4);
+            }
+            to {
+                box-shadow: 0 0 15px rgba(255, 0, 255, 0.8), 0 0 25px rgba(255, 0, 255, 0.8);
+            }
+        }
+
+        @keyframes rotateNeon {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 3rem;
+            }
+            h2 {
+                font-size: 2.2rem;
+            }
+            .hero-content h1 {
+                font-size: 3.5rem;
+            }
+            .hero-content h2 {
+                font-size: 1.8rem;
+            }
+            .logo {
+                font-size: 2.4rem;
+            }
+            nav ul li {
+                margin-left: 20px;
+            }
+            nav ul li a {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+            }
+
+            .menu-toggle {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+
+            nav {
+                width: 100%;
+                display: none; /* Hide by default */
+                flex-direction: column;
+                text-align: center;
+                padding-top: 20px;
+                background: var(--background-dark); /* Add background for overlay */
+            }
+
+            nav.active {
+                display: flex; /* Show when active */
+            }
+
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            nav ul li {
+                margin: 10px 0;
+            }
+
+            nav ul li a {
+                display: block; /* Make links block for better touch targets */
+                padding: 10px 0;
+            }
+
+            .hero {
+                height: 60vh;
+            }
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            .hero-content h2 {
+                font-size: 1.6rem;
+            }
+            .hero-content .cta-button {
+                font-size: 1.2rem;
+                padding: 12px 25px;
+            }
+
+            #about .container {
+                flex-direction: column;
+            }
+
+            #about .image-container {
+                width: 80%;
+                margin: 0 auto;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            footer::before {
+                font-size: 6rem;
+            }
+
+            .footer-nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            h2 {
+                font-size: 1.8rem;
+            }
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            .hero-content h2 {
+                font-size: 1.4rem;
+            }
+            .logo {
+                font-size: 2rem;
+            }
+            .menu-item {
+                padding: 15px;
+            }
+            .menu-item h3 {
+                font-size: 1.4rem;
+            }
+            .menu-item .price {
+                font-size: 1.1rem;
+            }
+            .menu-item p {
+                font-size: 0.9rem;
+            }
+            .menu-item .add-to-cart {
+                font-size: 1rem;
+                padding: 8px 15px;
+            }
+            .gallery-item .caption {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#" class="logo">The Electric Hula</a>
+            <button class="menu-toggle" aria-label="Toggle navigation menu">
+                &#9776; <!-- Hamburger Icon -->
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#order">Order Online</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Aloha! E Komo Mai!</h1>
+                <h2>Taste the Islands, Feel the Neon Vibe</h2>
+                <a href="#order" class="cta-button">Order Your Feast</a>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <div class="content">
+                    <h2>About Us - Our Story (Moʻolelo)</h2>
+                    <p>Welcome to The Electric Hula, where the vibrant spirit of Hawaii meets the dazzling glow of neon! We bring you authentic island flavors crafted with aloha, from classic poke bowls to succulent kalua pig. Our passion is to share the taste of paradise with you, all in a lively atmosphere that sparks joy.</p>
+                    <p>From the shores of Waikiki to your table, we're dedicated to serving up delicious memories. Whether you're craving a refreshing acai bowl or a hearty plate lunch, we've got something to make your taste buds sing 'Mele Kalikimaka' every day!</p>
+                </div>
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1595981080313-89f702442151?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Delicious Hawaiian Food Platter with Neon Accents">
+                </div>
+            </div>
+        </section>
+
+        <section id="menu">
+            <div class="container">
+                <h2>Our Electric Menu (Papa ʻAi)</h2>
+                <div class="menu-grid">
+                    <article class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1621773793199-97f98f40879b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Classic Poke Bowl">
+                        <h3>Classic Poke Bowl</h3>
+                        <span class="price">$15.99</span>
+                        <p>Fresh ahi tuna, soy sauce, sesame oil, green onions, and your choice of toppings. A true island delight!</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </article>
+                    <article class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1579787783101-44b81f96b147?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Kalua Pig Plate">
+                        <h3>Kalua Pig Plate</h3>
+                        <span class="price">$18.50</span>
+                        <p>Slow-roasted, smoky shredded pork, traditionally cooked in an imu. Served with rice and mac salad. 'Ono loa!'</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </article>
+                    <article class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1589892714560-874937357825?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Shrimp Scampi Plate">
+                        <h3>Garlic Shrimp Scampi</h3>
+                        <span class="price">$17.00</span>
+                        <p>Succulent shrimp sautéed in garlic butter and lemon. Served with rice. A North Shore favorite!</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </article>
+                    <article class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1571181851484-074a9743a8f3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Acai Bowl">
+                        <h3>Vibrant Acai Bowl</h3>
+                        <span class="price">$12.99</span>
+                        <p>Frozen acai blended with banana, topped with granola, fresh berries, and a drizzle of honey. 'Pau Hana' perfect!</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </article>
+                    <article class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1619895042283-59841e48440b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Tropical Fruit Platter">
+                        <h3>Tropical Fruit Platter</h3>
+                        <span class="price">$10.00</span>
+                        <p>A refreshing assortment of Hawaii's finest fruits: pineapple, mango, papaya, and passionfruit. 'Lōkahi' on a plate!</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </article>
+                    <article class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1526947425781-4b304617665c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Huli Huli Chicken">
+                        <h3>Huli Huli Chicken</h3>
+                        <span class="price">$17.50</span>
+                        <p>Grilled chicken marinated in a sweet and savory sauce. 'Kamaʻāina' approved!</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="order">
+            <div class="container">
+                <div class="order-cta">
+                    <h3>Ready to Get Your Grind On? (Mākaukau e ʻai?)</h3>
+                    <p>Skip the lines and order your favorite Hawaiian dishes online for pickup or delivery! Experience the electric aloha from the comfort of your home.</p>
+                    <a href="#" class="order-button">Start Your Order Now!</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <div class="container">
+                <h2>Gallery - Island Vibes (Nā Kiʻi)</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1561043344-a2677e7d325b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Neon Bar Scene">
+                        <div class="caption">Electric Nights</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1509803874405-65e00c8a7c03?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Surfer with Neon Board">
+                        <div class="caption">Surf's Up</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1514491339567-19c6f9169a72?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Palm Trees at Sunset with Neon Glow">
+                        <div class="caption">Sunset Glow</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1532524822-5993c6d0418a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Hula Dancer in Neon Lights">
+                        <div class="caption">Hula Night</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1583467666166-716d883e8a3c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Close up of Tropical Drink">
+                        <div class="caption">Island Cocktails</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1587536513765-892b074710e6?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Couple Enjoying Food">
+                        <div class="caption">Aloha Moments</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <h2>Get In Touch (Kikahaʻole)</h2>
+                <p style="text-align: center; max-width: 600px; margin: 0 auto 40px; font-size: 1.1rem;">Have questions or want to book a luau? Send us a message, give us a holler, or just drop by! We're always happy to hear from you.</p>
+                <div class="contact-info" style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 30px;">
+                    <div class="info-block" style="text-align: center;">
+                        <h4 style="color: var(--accent-neon); margin-bottom: 10px;">Location (Wahi)</h4>
+                        <p>123 Aloha Street, Honolulu, HI 96815</p>
+                    </div>
+                    <div class="info-block" style="text-align: center;">
+                        <h4 style="color: var(--accent-neon); margin-bottom: 10px;">Phone (Kelepona)</h4>
+                        <p>(808) 555-HULA (4852)</p>
+                    </div>
+                    <div class="info-block" style="text-align: center;">
+                        <h4 style="color: var(--accent-neon); margin-bottom: 10px;">Email (Leka uila)</h4>
+                        <p>aloha@electrichula.com</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-nav">
+                <ul>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#order">Order</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p class="copyright">&copy; 2023 The Electric Hula. All Rights Reserved. Mahalo nui loa!</p>
+        </div>
+    </footer>
+
+    <!-- Font Awesome for Social Icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const nav = document.querySelector('nav');
+
+        menuToggle.addEventListener('click', () => {
+            nav.classList.toggle('active');
+            // Change aria-expanded attribute for accessibility
+            const isExpanded = nav.classList.contains('active');
+            menuToggle.setAttribute('aria-expanded', isExpanded);
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
